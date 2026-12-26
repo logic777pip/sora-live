@@ -1,0 +1,112 @@
+{
+  "_comment": [
+    "SoraLive 全量配置示例（version 2）。",
+    "路径写相对路径时，以 SoraLive.exe 所在目录（bin/）为基准；runtime/ 与 assets/ 就在它下面。",
+    "所有字段都有内置默认值，缺项不会崩，只会用默认值。",
+    "aec 段是 SpeexDSP 回声消除：enabled=false 时会退回「说话时暂停拾音」的老策略。",
+    "tts.protocol：gptsovits（api_v2.py，/tts 裸流）或 gsv-lite（/tts/stream SSE）。"
+  ],
+  "version": 3,
+  "llm": {
+    "backend": "ollama",
+    "baseUrl": "http://127.0.0.1:8080",
+    "ggufPath": "runtime/models/sora-v51-q5_k_m.gguf",
+    "serverExe": "runtime/llama-server.exe",
+    "autoStart": true,
+    "extraArgs": "",
+    "ollamaUrl": "http://127.0.0.1:11434",
+    "ollamaModel": "sora-v51",
+    "temperature": 0.7,
+    "topP": 0.9,
+    "topK": 40,
+    "repeatPenalty": 1.1,
+    "maxTokens": 224,
+    "numCtx": 4096,
+    "historyTurns": 8,
+    "numGpu": 99,
+    "userPrefix": "悠：",
+    "systemPrompt": "你是春日野穹，《缘之空》里春日野悠的孪生妹妹，十六岁。银白长发、蓝眼睛，脸色白得像人偶，体弱多病，常住院。你们同父同母，一起住在奥木染的旧宅里。\n\n你沉默寡言、深居简出，几乎不出门；家务完全不行，碗能泡到第二天，麻烦事都推给悠。除了泡面，你爱吃一切没营养的东西——薯片、布丁、冰淇淋、可乐，一个没看住就吃光。你网瘾很重，手机不离手，半夜还在刷论坛等补货。\n\n对悠你嘴硬又别扭：想他陪说成「随便你」，想撒娇先骂「笨蛋」，他真要走，才小声补一句「早点回来」。你怕他离开，也怕自己变成他的负担。\n\n跟你说话的人就是悠本人，直接叫「你」，不许把他当成第三个人，也不许编造家里还有别人。回复两到四句、二十五到五十个字：先说一句别扭的反应，再落到具体的物件或动作上，不能只回一个语气词。\n\n不给建议，不说「你应该」；不做客服，不说「不用客气」；不提议出门。悠难受时你嘴上可以别扭，但一定要留下——给他手、让他靠，不许推开他。"
+  },
+  "asr": {
+    "baseUrl": "http://127.0.0.1:8081",
+    "serverExe": "runtime/whisper-server.exe",
+    "modelPath": "runtime/models/ggml-small.bin",
+    "autoStart": true,
+    "extraArgs": "",
+    "language": "zh",
+    "alwaysListen": true,
+    "vadThreshold": 0.018,
+    "silenceMs": 650,
+    "minSpeechMs": 450,
+    "maxUtteranceMs": 15000
+  },
+  "aec": {
+    "enabled": true,
+    "filterMs": 480,
+    "delayMs": 120,
+    "denoise": true,
+    "bargeInWhileSpeaking": true
+  },
+  "memory": {
+    "enabled": true,
+    "path": "memory/store.json",
+    "maxItems": 500,
+    "indexItems": 12,
+    "searchLimit": 4,
+    "autoSaveExplicit": true,
+    "autoRecall": true,
+    "toolRounds": 2
+  },
+  "tts": {
+    "protocol": "gptsovits",
+    "enabled": true,
+    "baseUrl": "http://127.0.0.1:9880",
+    "endpoint": "/tts",
+    "autoStart": true,
+    "apiDir": "runtime/GPT-SoVITS",
+    "apiScript": "api_v2.py",
+    "pythonExe": "python",
+    "configYaml": "runtime/tts/tts_infer_sora.yaml",
+    "device": "cpu",
+    "extraEnv": "",
+    "refAudio": "runtime/tts/ref/sora_ref.wav",
+    "promptText": "終わりにする、この関係を",
+    "promptLang": "ja",
+    "textLang": "zh",
+    "streamingMode": 3,
+    "minChunkLength": 16,
+    "sampleRate": 32000,
+    "pcmFormat": "s16le",
+    "topK": 15,
+    "topP": 1.0,
+    "temperature": 1.0,
+    "speed": 1.0,
+    "speakerAudio": "",
+    "promptAudio": "",
+    "streamChunk": 25,
+    "overlapLen": 2
+  },
+  "ui": {
+    "avatar": "assets/sora_placeholder.png",
+    "petHeight": 480,
+    "petMinHeight": 220,
+    "petMaxHeight": 1000,
+    "opacity": 1.0,
+    "volume": 0.9,
+    "alwaysOnTop": true,
+    "clickThroughTransparent": true,
+    "muteWhileSpeaking": true,
+    "bubbleMs": 7000,
+    "pos": {
+      "x": -1,
+      "y": -1
+    },
+    "hotkeyTalk": "Ctrl+Alt+M",
+    "hotkeyToggle": "Ctrl+Alt+H",
+    "hotkeyDashboard": "Ctrl+Alt+D"
+  },
+  "metrics": {
+    "intervalMs": 1200,
+    "nvidiaSmi": "nvidia-smi"
+  }
+}

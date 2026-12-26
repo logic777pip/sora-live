@@ -1,0 +1,28 @@
+# Build outputs
+Makefile
+Makefile.*
+.qmake.stash
+*.o
+*.obj
+release/
+debug/
+build/
+bin/
+
+# Local configuration / data
+config.json
+logs/
+*.log
+memory/
+*.raw
+
+# Runtime downloads & models (obtain via scripts/setup_runtime.ps1 or Releases)
+runtime/downloads/
+runtime/dl/
+runtime/models/
+runtime/GSV-TTS-Lite/
+runtime/gsv-venv/
+runtime/*.exe
+runtime/*.dll
+runtime/tts/*.log
+runtime/tts/req*.json
